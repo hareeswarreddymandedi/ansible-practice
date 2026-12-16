@@ -1,0 +1,11 @@
+---
+- name: Base setup + Docker
+  hosts: app
+  become: true
+  tasks:
+    - name: Update packages
+      ansible.builtin.dnf: {name: '*', state: latest}
+    - name: Install Docker
+      ansible.builtin.dnf: {name: docker, state: present}
+    - name: Start Docker
+      ansible.builtin.service: {name: docker, state: started, enabled: true}
